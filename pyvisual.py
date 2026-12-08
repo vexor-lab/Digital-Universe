@@ -80,3 +80,62 @@ def branch(x, y, angle, length, depth, t, progress):
     branch(ex, ey, a1, length*0.73, depth-1, t, child_progress)
     branch(ex, ey, a2, length*0.73, depth-1, t, child_progress)
 
+
+def crystal(cx, cy, radius, sides, phase, col):
+
+    pts = []
+
+    for i in range(sides):
+
+        a = i * math.tau / sides + phase
+
+        r = radius * (
+            0.78 + 0.22 * math.sin(i*2 + phase)
+        )
+
+        pts.append((
+            int(cx + math.cos(a)*r),
+            int(cy + math.sin(a)*r)
+        ))
+
+    if len(pts) >= 3:
+        pygame.draw.polygon(screen, col, pts, 1)
+
+
+while running:
+
+    for event in pygame.event.get():
+
+        if event.type == pygame.QUIT:
+            running = False
+
+        if event.type == pygame.KEYDOWN:
+
+            if event.key == pygame.K_ESCAPE:
+                running = False
+
+    t = (pygame.time.get_ticks()-start)/1000
+
+    cycle = (t % 18)/18
+    growth = min(1, cycle*3.5)
+
+    screen.fill((3, 4, 17))
+
+   
+    for x, y, s in stars:
+
+        pulse = 0.5 + 0.5*math.sin(t*2+s)
+
+        col = (
+            int(35+50*pulse),
+            int(50+60*pulse),
+            int(100+120*pulse)
+        )
+
+        pygame.draw.circle(
+            screen, col,
+            (x, y),
+            max(1, int(s*pulse))
+        )
+
+ 
