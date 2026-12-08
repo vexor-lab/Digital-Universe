@@ -138,4 +138,99 @@ while running:
             max(1, int(s*pulse))
         )
 
- 
+  
+    for i in range(8):
+
+        a = i*math.tau/8+t*0.12
+
+        branch(
+            cx, cy, a,
+            115*growth,
+            8, t+i*0.1,
+            growth+0.1
+        )
+
+
+    for layer in range(5):
+
+        sides = 8+layer*4
+
+        phase = t*0.16*(
+            1 if layer % 2 else -1
+        )
+
+        radius = (35+layer*33)*growth
+
+        col = rainbow(t*0.035+layer*0.15)
+
+        crystal(
+            cx, cy, radius,
+            sides, phase, col
+        )
+
+
+    for i in range(16):
+
+        a = i*math.tau/16+t*0.17
+
+        r = (
+            65+25*math.sin(t*2+i)
+        )*growth
+
+        x = cx+math.cos(a)*r
+        y = cy+math.sin(a)*r
+
+        col = rainbow(i/16+t*0.08)
+
+        pygame.draw.circle(
+            screen, col,
+            (int(x), int(y)), 4
+        )
+
+        pygame.draw.circle(
+            screen, (255, 255, 255),
+            (int(x), int(y)), 1
+        )
+
+   
+    for i in range(3):
+
+        radius = int(
+            (8+i*8)*(1+0.25*math.sin(t*3+i))
+        )
+
+        pygame.draw.circle(
+            screen,
+            rainbow(t*0.12+i*0.25),
+            (cx, cy),
+            radius, 1
+        )
+
+
+    title = font.render(
+        "@sahib.cyber", True,
+        (220, 230, 255)
+    )
+
+    subtitle = small.render(
+        "RECURSIVE GEOMETRY / PYTHON",
+        True, (100, 150, 220)
+    )
+
+    screen.blit(
+        title,
+        title.get_rect(center=(cx, H-85))
+    )
+
+    screen.blit(
+        subtitle,
+        subtitle.get_rect(center=(cx, H-55))
+    )
+
+    pygame.display.flip()
+
+    clock.tick(30)
+
+
+pygame.quit()
+
